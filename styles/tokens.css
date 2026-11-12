@@ -1,0 +1,45 @@
+/* ============================================================
+   DESIGN TOKENS — single source of truth for the whole site.
+   All expert agents MUST use these CSS variables only.
+   Anchored on JUSO red (fist & rose) + warm colorful feminist palette.
+   ============================================================ */
+:root {
+  /* --- JUSO BRAND ANCHORS --- */
+  --juso-red:        #E30613;   /* JUSO red, primary brand */
+  --juso-red-deep:   #B0040E;   /* pressed / dark hero */
+  --juso-red-pale:   #F8D6D9;   /* tinted wash */
+
+  /* --- WARM COLORFUL FEMINIST PALETTE --- */
+  --coral:      #E85D4F;   /* primary action warmth */
+  --peach:      #F7B267;   /* secondary accent */
+  --lime:       #6BBF59;   /* solution / hope */
+  --teal:       #2EBDB6;   /* data viz */
+  --violet:     #9B6DC4;   /* mental load / dignity / diversity */
+  --fuchsia:    #C44E8C;   /* strength / self-determination */
+
+  /* --- NEUTRALS --- */
+  --cream:      #FBF5EB;   /* warm page background */
+  --cream-soft: #FFF9F0;
+  --ink:        #33202B;   /* warm dark plum, not pure black */
+  --ink-muted:  #6B5563;
+  --line:       #E6D9CB;
+
+  /* --- TYPOGRAPHY --- */
+  --font-display: "Fraunces", Georgia, serif;      /* bold editorial headlines */
+  --font-body:    "Public Sans", system-ui, sans-serif;
+  --font-nums:    "Fraunces", serif;               /* statistics */
+
+  /* --- RADII / SHADOW / SPACE --- */
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-pill: 999px;
+  --shadow-soft: 0 14px 40px -18px rgba(51,32,43,.35);
+  --shadow-lift: 0 22px 55px -20px rgba(51,32,43,.45);
+  --pad: clamp(1.25rem, 4vw, 3rem);
+  --maxw: 1180px;
+
+  /* --- MOTION --- */
+  --ease: cubic-bezier(.22,1,.36,1);
+  --dur:  .6s;
+}

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Care ist Arbeit — JUSO Basel-Stadt</title>
+  <meta name="description" content="Unbezahlte Care-Arbeit in Basel-Stadt sichtbar machen. Zahlen, Rechner und Forderungen der JUSO Basel-Stadt.">
+  <!-- OpenGraph -->
+  <meta property="og:title" content="Care ist Arbeit — JUSO Basel-Stadt">
+  <meta property="og:description" content="Unbezahlte Care-Arbeit sichtbar machen. Zahlen, Rechner & Forderungen für Basel-Stadt.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Care ist Arbeit — JUSO Basel-Stadt, nach oben">
+        <img class="brand-logo" src="assets/juso-logo.svg" alt="JUSO Basel-Stadt Logo" width="120" height="28">
+        <span class="brand-name">Care&nbsp;ist&nbsp;Arbeit</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <ul class="nav-list">
+          <li><a href="#problem" class="nav-link">Problem</a></li>
+          <li><a href="#zahlen" class="nav-link">Zahlen</a></li>
+          <li><a href="#ausprobieren" class="nav-link">Ausprobieren</a></li>
+          <li><a href="#loesung" class="nav-link">Lösung</a></li>
+          <li><a href="#mitmachen" class="nav-link">Mitmachen</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-btn" id="langToggle" aria-label="Sprache wechseln" aria-expanded="false" aria-haspopup="true">DE <span class="lang-caret">▾</span></button>
+        <a href="#mitmachen" class="btn btn-primary btn-sm cta-btn">Mitmachen</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- mobile drawer -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav aria-label="Mobilnavigation">
+        <a href="#problem" class="m-link">Problem</a>
+        <a href="#zahlen" class="m-link">Zahlen</a>
+        <a href="#ausprobieren" class="m-link">Ausprobieren</a>
+        <a href="#loesung" class="m-link">Lösung</a>
+        <a href="#mitmachen" class="m-link">Mitmachen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Eine Initiative der JUSO Basel-Stadt</p>
+          <h1 class="hero-title">Unbezahlte Arbeit ist trotzdem <span class="accent-word">Arbeit.</span></h1>
+          <p class="hero-lede">Wer kocht, putzt, Kinder betreut und den Überblick behält — leistet die unsichtbare Basis unserer Gesellschaft. In Basel-Stadt ist diese Arbeit Milliarden wert. Und sie ist unfaire verteilt.</p>
+          <div class="hero-actions">
+            <a href="#zahlen" class="btn btn-primary">Zahlen ansehen</a>
+            <a href="#ausprobieren" class="btn btn-ghost">Selbst ausprobieren</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-orbit orbit-fuchsia"></div>
+          <div class="hero-orbit orbit-lime"></div>
+          <div class="hero-card card-count" id="heroCounter">
+            <span class="hero-count-num" data-count="9.8" data-decimals="1">0</span>
+            <span class="hero-count-unit">Mrd. CHF</span>
+            <span class="hero-count-label">Wert der unbezahlten Care-Arbeit in Basel-Stadt, 2020</span>
+          </div>
+          <div class="hero-card card-clock" id="heroClock">
+            <span class="hero-clock-num"><span class="tick" id="heroTick">0</span></span>
+            <span class="hero-clock-label">Stunden Care-Arbeit<br>gerade geleistet</span>
+          </div>
+          <img class="hero-art" src="assets/juso-logo.svg" alt="">
+        </div>
+      </div>
+      <a href="#problem" class="scroll-hint" aria-label="Nach unten scrollen"><span class="scroll-dot"></span></a>
+    </section>
+
+    <!-- ===================== MARQUEE ===================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="m-item">UNSICHTBAR&nbsp;·</span>
+        <span class="m-item">UNBEZAHLT&nbsp;·</span>
+        <span class="m-item">UNGLEICH&nbsp;·</span>
+        <span class="m-item">TROTZDEM&nbsp;ARBEIT&nbsp;·</span>
+        <span class="m-item">UNSICHTBAR&nbsp;·</span>
+        <span class="m-item">UNBEZAHLT&nbsp;·</span>
+        <span class="m-item">UNGLEICH&nbsp;·</span>
+        <span class="m-item">TROTZDEM&nbsp;ARBEIT&nbsp;·</span>
+      </div>
+    </div>
+
+    <!-- ===================== PROBLEM / WAS IST CARE ===================== -->
+    <section class="section" id="problem">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-dark">Das Problem</p>
+        <h2 class="section-title">Care-Arbeit ist die unsichtbare Schicht unserer Gesellschaft.</h2>
+        <p class="section-lede">Hausarbeit, Kinderbetreuung, Pflege und das Organisieren des Alltags: Millionen Stunden, die geleistet werden müssen — doch kaum jemand bezahlt dafür, und kaum jemand misst sie.</p>
+      </div>
+      <div class="term-grid" id="termGrid">
+        <button class="term-card" data-idx="0" aria-expanded="false">
+          <span class="term-kicker">01 · Hausarbeit</span>
+          <span class="term-title">Kochen, Putzen, Waschen</span>
+          <span class="term-body">Die stille Daueraufgabe, die nie fertig ist. In Basel-Stadt wird doppelt so viel Zeit ins Kochen investiert wie ins Handwerk.</span>
+        </button>
+        <button class="term-card" data-idx="1" aria-expanded="false">
+          <span class="term-kicker">02 · Kinderbetreuung</span>
+          <span class="term-title">Kinder, Hausaufgaben, Termine</span>
+          <span class="term-body">Die zweite Schicht nach dem Arbeitstag. Eltern mit kleinen Kindern leisten hier die meisten Stunden.</span>
+        </button>
+        <button class="term-card" data-idx="2" aria-expanded="false">
+          <span class="term-kicker">03 · Pflege</span>
+          <span class="term-title">Angehörige pflegen</span>
+          <span class="term-body">Pflege kranker und betagter Menschen — oft nicht als Arbeit anerkannt, aber unverzichtbar.</span>
+        </button>
+        <button class="term-card" data-idx="3" aria-expanded="false">
+          <span class="term-kicker">04 · Mental Load</span>
+          <span class="term-title">Alles im Kopf behalten</span>
+          <span class="term-body">Wer denkt an den Geburtstag, den Impftermin, den vollen Kühlschrank? Diese Denkarbeit ist unsichtbar — und ungleich verteilt.</span>
+        </button>
+        <button class="term-card" data-idx="4" aria-expanded="false">
+          <span class="term-kicker">05 · Emotionsarbeit</span>
+          <span class="term-title">Für andere da sein</span>
+          <span class="term-body">Zuhören, trösten, auffangen. Beziehungsarbeit, die nicht in Statistiken taucht.</span>
+        </button>
+        <button class="term-card" data-idx="5" aria-expanded="false">
+          <span class="term-kicker">06 · Ehrenamt</span>
+          <span class="term-title">Verein, Nachbarschaft, Hilfe</span>
+          <span class="term-body">Unbezahlte Hilfe, die Gemeinschaft zusammenhält — ebenfalls Teil der unbezahlten Arbeit.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== ZAHLEN ===================== -->
+    <section class="section section-data" id="zahlen">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-dark">Zahlen</p>
+        <h2 class="section-title">Es wird mehr unbezahlt als bezahlt gearbeitet.</h2>
+        <p class="section-lede">In der Schweiz belief sich 2024 die unbezahlte Arbeit auf 12,2 Milliarden Stunden — gegenüber 8,1 Milliarden bezahlter Stunden. Und in Basel-Stadt ist die unbezahlte Care-Arbeit Milliarden wert.</p>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card">
+          <span class="stat-num" data-count="12.2" data-decimals="1">0</span>
+          <span class="stat-unit">Mrd. Stunden</span>
+          <h3 class="stat-title">Unbezahlte Arbeit in der Schweiz, 2024</h3>
+          <p class="stat-src">BFS, SAKE 2024</p>
+        </article>
+        <article class="stat-card">
+          <span class="stat-num" data-count="8.1" data-decimals="1">0</span>
+          <span class="stat-unit">Mrd. Stunden</span>
+          <h3 class="stat-title">Bezahlte Arbeit im selben Jahr</h3>
+          <p class="stat-src">BFS, SAKE 2024</p>
+        </article>
+        <article class="stat-card">
+          <span class="stat-num" data-count="9.8" data-decimals="1">0</span>
+          <span class="stat-unit">Mrd. CHF</span>
+          <h3 class="stat-title">Wert der unbezahlten Care-Arbeit in Basel-Stadt, 2020</h3>
+          <p class="stat-src">Statistisches Amt Basel-Stadt</p>
+        </article>
+        <article class="stat-card">
+          <span class="stat-num" data-count="228">0</span>
+          <span class="stat-unit">Mio. Stunden</span>
+          <h3 class="stat-title">Unbezahlte Arbeit im Kanton, 2020</h3>
+          <p class="stat-src">Statistisches Amt Basel-Stadt</p>
+        </article>
+      </div>
+
+      <div class="viz-grid">
+        <!-- by task: women vs men -->
+        <article class="viz-card" id="vizTask">
+          <h3 class="viz-title">Wer macht was? — Stunden pro Woche in Basel-Stadt</h3>
+          <div class="chart" id="taskChart" role="img" aria-label="Balkendiagramm: Care-Arbeit nach Tätigkeit in Basel-Stadt, 2020"></div>
+          <p class="viz-src">Statistisches Amt Basel-Stadt, SAKE 2020</p>
+        </article>
+        <!-- by age gap -->
+        <article class="viz-card" id="vizAge">
+          <h3 class="viz-title">Der Gender Care Gap — Stunden pro Woche nach Alter</h3>
+          <div class="chart chart-tall" id="ageChart" role="img" aria-label="Balkendiagramm: Care-Arbeit nach Altersgruppe in Basel-Stadt"></div>
+          <p class="viz-src">Statistisches Amt Basel-Stadt, SAKE 2020</p>
+        </article>
+      </div>
+
+      <div class="gap-callout">
+        <span class="gap-icon" aria-hidden="true">⚖️</span>
+        <p><strong>Bei Paaren mit kleinen Kindern:</strong> Frauen leisten <span class="gap-strong">60,6</span> Stunden pro Woche Haus- und Familienarbeit, Männer <span class="gap-strong">34</span>. Der Unterschied beginnt, sobald Kinder kommen.</p>
+      </div>
+    </section>
+
+    <!-- ===================== AUSPROBIEREN / INTERAKTION ===================== -->
+    <section class="section section-tools" id="ausprobieren">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-dark">Ausprobieren</p>
+        <h2 class="section-title">Wie viel ist deine unsichtbare Arbeit wert?</h2>
+        <p class="section-lede">Drei kleine Tools, um Care-Arbeit begreifbar zu machen.</p>
+      </div>
+
+      <!-- TABS -->
+      <div class="tool-tabs" role="tablist" aria-label="Interaktive Tools">
+        <button class="tool-tab is-active" id="tab-calc" role="tab" aria-selected="true" aria-controls="panel-calc">Care-Rechner</button>
+        <button class="tool-tab" id="tab-day" role="tab" aria-selected="false" aria-controls="panel-day">Der zweite Schicht</button>
+        <button class="tool-tab" id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz">Mental-Load-Quiz</button>
+      </div>
+
+      <!-- PANEL 1: CALCULATOR -->
+      <div class="tool-panel is-active" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+        <div class="calc-layout">
+          <div class="calc-inputs">
+            <p class="panel-intro">Schiebe die Regler auf deine ungefähre Wochenstunden — und sieh, was deine Arbeit wert wäre.</p>
+            <div class="slider-group" id="calcSliders"><!-- built by JS --></div>
+            <p class="panel-note"><small>Reine Schätzung, keine Daten werden gespeichert. Referenzwert: ~40 CHF/h (Kosten einer bezahlten Fachperson).</small></p>
+          </div>
+          <div class="calc-result" id="calcResult">
+            <span class="calc-big" id="calcBig">0</span>
+            <span class="calc-unit">CHF pro Jahr</span>
+            <span class="calc-sub" id="calcSub">Deine Care-Arbeit pro Woche: 0 h</span>
+            <div class="calc-bars" id="calcBars" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: SECOND SHIFT -->
+      <div class="tool-panel" id="panel-day" role="tabpanel" aria-labelledby="tab-day" hidden>
+        <p class="panel-intro">Was passiert, wenn eine Person mehr bezahlt arbeitet? Zieh am Regler und beobachte die "zweite Schicht".</p>
+        <div class="shift-control">
+          <label for="shiftRange" class="shift-label">Erwerbspensum der zweiten Person: <strong id="shiftVal">100%</strong></label>
+          <input type="range" id="shiftRange" min="0" max="100" value="100" step="5">
+        </div>
+        <div class="timeline" id="timeline" role="img" aria-label="Tagesablauf-Simulator: Die zweite Schicht">
+          <div class="t-row t-person-a">
+            <span class="t-name">Person A</span>
+            <div class="t-tracks" id="tracksA"></div>
+          </div>
+          <div class="t-row t-person-b">
+            <span class="t-name">Person B</span>
+            <div class="t-tracks" id="tracksB"></div>
+          </div>
+        </div>
+        <p class="shift-result" id="shiftResult">Frauen mit kleinen Kindern leisten über <strong>26 Stunden</strong> mehr Care-Arbeit pro Woche als Männer — das entspricht mehr als drei zusätzlichen Arbeitstagen.</p>
+      </div>
+
+      <!-- PANEL 3: QUIZ -->
+      <div class="tool-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+        <div class="quiz-wrap" id="quizWrap">
+          <p class="panel-intro">Fünf Situationen. Wer übernimmt meist das Denken?</p>
+          <!-- quiz content built by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LÖSUNG ===================== -->
+    <section class="section section-solution" id="loesung">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-dark">Unsere Lösung</p>
+        <h2 class="section-title">Care-Arbeit verdient Anerkennung — und Absicherung.</h2>
+        <p class="section-lede">Wir fordern Strukturen, die unbezahlte Arbeit sichtbar machen und nicht länger auf dem Rücken von Frauen und Care-Arbeitenden austragen.</p>
+      </div>
+
+      <div class="solution-filters" role="group" aria-label="Forderungen filtern">
+        <button class="filter-btn is-active" data-filter="alle">Alle</button>
+        <button class="filter-btn" data-filter="arbeit">Arbeit</button>
+        <button class="filter-btn" data-filter="familie">Familie</button>
+        <button class="filter-btn" data-filter="rente">Rente &amp; Absicherung</button>
+      </div>
+
+      <div class="solution-grid" id="solutionGrid">
+        <!-- built by JS from SOLUTION data -->
+      </div>
+    </section>
+
+    <!-- ===================== MITMACHEN ===================== -->
+    <section class="section section-cta" id="mitmachen">
+      <div class="cta-inner">
+        <h2 class="cta-title">Werde Teil der Bewegung.</h2>
+        <p class="cta-lede">JUSO Basel-Stadt kämpft für eine Gesellschaft, in der Care-Arbeit zählt — und bezahlt und abgesichert wird. Mach mit.</p>
+        <div class="cta-actions">
+          <a href="https://bs.juso.ch/mitmachen/mitglied-werden/" class="btn btn-primary btn-lg" target="_blank" rel="noopener">Mitglied werden</a>
+          <a href="https://bs.juso.ch" class="btn btn-ghost-light btn-lg" target="_blank" rel="noopener">Zur JUSO Basel-Stadt</a>
+        </div>
+        <div class="cta-social" aria-label="Teilen">
+          <span>Teilen:</span>
+          <a class="share-btn" id="shareX" href="#" target="_blank" rel="noopener">X</a>
+          <a class="share-btn" id="shareW" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="share-btn" id="shareEmail" href="#">E-Mail</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/juso-logo.svg" alt="JUSO Basel-Stadt Logo" width="140" height="33">
+        <p class="footer-tag">Care ist Arbeit — eine Initiative der JUSO Basel-Stadt.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quellen</h4>
+        <ul class="footer-links" id="footerSources"></ul>
+      </div>
+      <div class="footer-col">
+        <h4>JUSO Basel-Stadt</h4>
+        <ul class="footer-links">
+          <li><a href="https://bs.juso.ch" target="_blank" rel="noopener">bs.juso.ch</a></li>
+          <li><a href="https://bs.juso.ch/mitmachen/mitglied-werden/" target="_blank" rel="noopener">Mitglied werden</a></li>
+          <li><a href="https://bs.juso.ch/aktuelles/medienmitteilungen/" target="_blank" rel="noopener">Medienmitteilungen</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Logo «fist &amp; rose»: JUSO Schweiz, CC-BY 2.5 CH. Daten: BFS &amp; Statistisches Amt Basel-Stadt. Platzhaltertexte — Kampagnentexte folgen.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/care-data.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
