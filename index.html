@@ -32,13 +32,13 @@
           <li><a href="#zahlen" class="nav-link">Zahlen</a></li>
           <li><a href="#ausprobieren" class="nav-link">Ausprobieren</a></li>
           <li><a href="#loesung" class="nav-link">Lösung</a></li>
+          <li><a href="#events" class="nav-link">Events</a></li>
           <li><a href="#mitmachen" class="nav-link">Mitmachen</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
         <button class="lang-btn" id="langToggle" aria-label="Sprache wechseln" aria-expanded="false" aria-haspopup="true">DE <span class="lang-caret">▾</span></button>
-        <a href="#mitmachen" class="btn btn-primary btn-sm cta-btn">Mitmachen</a>
         <button class="menu-btn" id="menuBtn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu">
           <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
         </button>
@@ -52,6 +52,7 @@
         <a href="#zahlen" class="m-link">Zahlen</a>
         <a href="#ausprobieren" class="m-link">Ausprobieren</a>
         <a href="#loesung" class="m-link">Lösung</a>
+        <a href="#events" class="m-link">Events</a>
         <a href="#mitmachen" class="m-link">Mitmachen</a>
       </nav>
     </div>
@@ -89,16 +90,18 @@
     </section>
 
     <!-- ===================== MARQUEE ===================== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span class="m-item">UNSICHTBAR&nbsp;·</span>
-        <span class="m-item">UNBEZAHLT&nbsp;·</span>
-        <span class="m-item">UNGLEICH&nbsp;·</span>
-        <span class="m-item">TROTZDEM&nbsp;ARBEIT&nbsp;·</span>
-        <span class="m-item">UNSICHTBAR&nbsp;·</span>
-        <span class="m-item">UNBEZAHLT&nbsp;·</span>
-        <span class="m-item">UNGLEICH&nbsp;·</span>
-        <span class="m-item">TROTZDEM&nbsp;ARBEIT&nbsp;·</span>
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee">
+        <div class="marquee-track">
+          <span class="m-item">UNSICHTBAR&nbsp;·</span>
+          <span class="m-item">UNBEZAHLT&nbsp;·</span>
+          <span class="m-item">UNGLEICH&nbsp;·</span>
+          <span class="m-item">TROTZDEM&nbsp;ARBEIT&nbsp;·</span>
+          <span class="m-item">UNSICHTBAR&nbsp;·</span>
+          <span class="m-item">UNBEZAHLT&nbsp;·</span>
+          <span class="m-item">UNGLEICH&nbsp;·</span>
+          <span class="m-item">TROTZDEM&nbsp;ARBEIT&nbsp;·</span>
+        </div>
       </div>
     </div>
 
@@ -156,25 +159,25 @@
           <span class="stat-num" data-count="12.2" data-decimals="1">0</span>
           <span class="stat-unit">Mrd. Stunden</span>
           <h3 class="stat-title">Unbezahlte Arbeit in der Schweiz, 2024</h3>
-          <p class="stat-src">BFS, SAKE 2024</p>
+          <p class="stat-src" data-src="bfsSake">BFS, SAKE 2024</p>
         </article>
         <article class="stat-card">
           <span class="stat-num" data-count="8.1" data-decimals="1">0</span>
           <span class="stat-unit">Mrd. Stunden</span>
           <h3 class="stat-title">Bezahlte Arbeit im selben Jahr</h3>
-          <p class="stat-src">BFS, SAKE 2024</p>
+          <p class="stat-src" data-src="bfsSake">BFS, SAKE 2024</p>
         </article>
         <article class="stat-card">
           <span class="stat-num" data-count="9.8" data-decimals="1">0</span>
           <span class="stat-unit">Mrd. CHF</span>
           <h3 class="stat-title">Wert der unbezahlten Care-Arbeit in Basel-Stadt, 2020</h3>
-          <p class="stat-src">Statistisches Amt Basel-Stadt</p>
+          <p class="stat-src" data-src="bsFactsheet">Statistisches Amt Basel-Stadt</p>
         </article>
         <article class="stat-card">
           <span class="stat-num" data-count="228">0</span>
           <span class="stat-unit">Mio. Stunden</span>
           <h3 class="stat-title">Unbezahlte Arbeit im Kanton, 2020</h3>
-          <p class="stat-src">Statistisches Amt Basel-Stadt</p>
+          <p class="stat-src" data-src="bsFactsheet">Statistisches Amt Basel-Stadt</p>
         </article>
       </div>
 
@@ -183,17 +186,17 @@
         <article class="viz-card" id="vizTask">
           <h3 class="viz-title">Wer macht was? — Stunden pro Woche in Basel-Stadt</h3>
           <div class="chart" id="taskChart" role="img" aria-label="Balkendiagramm: Care-Arbeit nach Tätigkeit in Basel-Stadt, 2020"></div>
-          <p class="viz-src">Statistisches Amt Basel-Stadt, SAKE 2020</p>
+          <p class="viz-src" data-src="bsFactsheet">Statistisches Amt Basel-Stadt, SAKE 2020</p>
         </article>
         <!-- by age gap -->
         <article class="viz-card" id="vizAge">
           <h3 class="viz-title">Der Gender Care Gap — Stunden pro Woche nach Alter</h3>
           <div class="chart chart-tall" id="ageChart" role="img" aria-label="Balkendiagramm: Care-Arbeit nach Altersgruppe in Basel-Stadt"></div>
-          <p class="viz-src">Statistisches Amt Basel-Stadt, SAKE 2020</p>
+          <p class="viz-src" data-src="bsFactsheet">Statistisches Amt Basel-Stadt, SAKE 2020</p>
         </article>
       </div>
 
-      <div class="gap-callout">
+      <div class="gap-callout" data-src="bsFactsheet">
         <span class="gap-icon" aria-hidden="true">⚖️</span>
         <p><strong>Bei Paaren mit kleinen Kindern:</strong> Frauen leisten <span class="gap-strong">60,6</span> Stunden pro Woche Haus- und Familienarbeit, Männer <span class="gap-strong">34</span>. Der Unterschied beginnt, sobald Kinder kommen.</p>
       </div>
@@ -265,7 +268,7 @@
       <div class="section-head">
         <p class="eyebrow eyebrow-dark">Unsere Lösung</p>
         <h2 class="section-title">Care-Arbeit verdient Anerkennung — und Absicherung.</h2>
-        <p class="section-lede">Wir fordern Strukturen, die unbezahlte Arbeit sichtbar machen und nicht länger auf dem Rücken von Frauen und Care-Arbeitenden austragen.</p>
+        <p class="section-lede">Wir fordern Strukturen, die unbezahlte Arbeit sichtbar machen und nicht länger auf dem Rücken von FLINTA* und Care-Arbeitenden austragen.</p>
       </div>
 
       <div class="solution-filters" role="group" aria-label="Forderungen filtern">
@@ -280,13 +283,25 @@
       </div>
     </section>
 
+    <!-- ===================== EVENTS ===================== -->
+    <section class="section section-events" id="events">
+      <div class="section-head">
+        <p class="eyebrow eyebrow-dark">Events</p>
+        <h2 class="section-title">Care-Arbeit wird auf der Strasse sichtbar.</h2>
+        <p class="section-lede">Demos, Treffen und Aktionen rund um Care-Arbeit in Basel. Weitere Veranstaltungen der JUSO und anderer Organisationen folgen.</p>
+      </div>
+      <div class="event-grid" id="eventGrid">
+        <!-- built by JS from CARE.events -->
+      </div>
+    </section>
+
     <!-- ===================== MITMACHEN ===================== -->
     <section class="section section-cta" id="mitmachen">
       <div class="cta-inner">
         <h2 class="cta-title">Werde Teil der Bewegung.</h2>
         <p class="cta-lede">JUSO Basel-Stadt kämpft für eine Gesellschaft, in der Care-Arbeit zählt — und bezahlt und abgesichert wird. Mach mit.</p>
         <div class="cta-actions">
-          <a href="https://bs.juso.ch/mitmachen/mitglied-werden/" class="btn btn-primary btn-lg" target="_blank" rel="noopener">Mitglied werden</a>
+          <a href="https://bs.juso.ch/mitmachen/mitglied-werden/" class="btn btn-ghost-light btn-lg" target="_blank" rel="noopener">Mitglied werden</a>
           <a href="https://bs.juso.ch" class="btn btn-ghost-light btn-lg" target="_blank" rel="noopener">Zur JUSO Basel-Stadt</a>
         </div>
         <div class="cta-social" aria-label="Teilen">

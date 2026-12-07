@@ -174,21 +174,19 @@
 
   /* ---------------------------------------------------------- *
    *  5. HERO LIVE TICK
+   *     Starts at 0 on page load and counts the hours of unpaid
+   *     care work performed in Basel-Stadt since then.
+   *     228 Mio. Stunden / Jahr (Statistisches Amt BS, 2020)
+   *     ≈ 7,2 Stunden pro Sekunde.
    * ---------------------------------------------------------- */
   function initHeroTick() {
     var tick = elById('heroTick');
     if (!tick) return;
-    var START = 1234567;
+    var PER_SECOND = 228e6 / (365.25 * 24 * 3600); // ≈ 7.23 h/s
     var val = 0;
     function draw() { tick.textContent = fmtInt(val); }
-    tween(1200, function (eased) {
-      val = Math.round(START * eased);
-      draw();
-    }, function () {
-      val = START;
-      draw();
-      window.setInterval(function () { val += 1; draw(); }, 1000);
-    });
+    draw();
+    window.setInterval(function () { val += PER_SECOND; draw(); }, 1000);
   }
 
   /* ---------------------------------------------------------- *
@@ -534,12 +532,12 @@
    *               .quiz-result > .quiz-score + .quiz-result-text + .quiz-replay
    * ---------------------------------------------------------- */
   var QUIZ = [
-    { q: 'Wer organisiert den Kinderarzt-Termin?', options: ['Meistens sie', 'Meistens er', 'Wir beide gleich'] },
-    { q: 'Wer merkt zuerst, dass der Kühlschrank leer ist?', options: ['Meistens sie', 'Meistens er', 'Kommt darauf an'] },
-    { q: 'Wer denkt an den Geburtstag der Schwiegereltern?', options: ['Meistens sie', 'Meistens er', 'Gar niemand 🙂'] },
-    { q: 'Wenn das Kind krank ist, wer bleibt zu Hause?', options: ['Meistens sie', 'Meistens er', 'Wir wechseln uns ab'] },
-    { q: 'Wer koordiniert im Kopf die Termine der ganzen Familie?', options: ['Meistens sie', 'Meistens er', 'Beide gleich viel'] }
-  ];
+      { q: 'Wer organisiert den Kinderarzt-Termin?', options: ['Meistens ich', 'Meistens die andere Person', 'Wir beide gleich'] },
+      { q: 'Wer merkt zuerst, dass der Kühlschrank leer ist?', options: ['Meistens ich', 'Meistens die andere Person', 'Kommt darauf an'] },
+      { q: 'Wer denkt an den Geburtstag der Schwiegereltern?', options: ['Meistens ich', 'Meistens die andere Person', 'Gar niemand 🙂'] },
+      { q: 'Wenn das Kind krank ist, wer bleibt zu Hause?', options: ['Meistens ich', 'Meistens die andere Person', 'Wir wechseln uns ab'] },
+      { q: 'Wer koordiniert im Kopf die Termine der ganzen Familie?', options: ['Meistens ich', 'Meistens die andere Person', 'Beide gleich viel'] }
+    ];
 
   function initQuiz() {
     var wrap = elById('quizWrap');
@@ -599,7 +597,7 @@
 
       var reflection = document.createElement('p');
       reflection.className = 'quiz-result-text';
-      reflection.textContent = 'Danke für dein ehrliches Antworten. Es gibt hier kein richtig oder falsch — diese Fragen zeigen: Mental Load ist echte, meist unsichtbare Arbeit. Sie wird überwiegend von Frauen getragen, ohne dass es jemand bemerkt.';
+      reflection.textContent = 'Danke für dein ehrliches Antworten. Es gibt hier kein richtig oder falsch — diese Fragen zeigen: Mental Load ist echte, meist unsichtbare Arbeit. Sie wird überwiegend von FLINTA* getragen, ohne dass es jemand bemerkt.';
       card.appendChild(reflection);
 
       var tip = document.createElement('p');
@@ -693,16 +691,137 @@
   }
 
   /* ---------------------------------------------------------- *
-   *  11. FOOTER SOURCES
+   *  11. FOOTER SOURCES + INLINE SOURCE LINKS
+   *      Every source is a real link (care-data.js → sources).
    * ---------------------------------------------------------- */
   function initFooterSources() {
     var list = elById('footerSources');
-    if (!list || !window.CARE || !Array.isArray(window.CARE.sources)) return;
-    window.CARE.sources.forEach(function (src) {
+    if (!list || !window.CARE || !window.CARE.sources) return;
+    Object.keys(window.CARE.sources).forEach(function (key) {
+      var src = window.CARE.sources[key];
       var li = document.createElement('li');
-      li.textContent = src;
+      var a = document.createElement('a');
+      a.href = src.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = src.label;
+      li.appendChild(a);
       list.appendChild(li);
     });
+  }
+
+  /* Turn [data-src] elements (stat cards, chart captions, gap callout)
+     into clickable source links. */
+  function initSourceLinks() {
+    if (!window.CARE || !window.CARE.sources) return;
+    var els = document.querySelectorAll('[data-src]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var src = window.CARE.sources[el.getAttribute('data-src')];
+      if (!src) continue;
+      var a = document.createElement('a');
+      a.href = src.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.className = 'src-link';
+      a.textContent = el.textContent;
+      el.textContent = '';
+      el.appendChild(a);
+    }
+  }
+
+  /* ---------------------------------------------------------- *
+   *  11b. EVENTS — rendered from CARE.events (sorted by date)
+   * ---------------------------------------------------------- */
+  var MONTHS_DE = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+
+  function initEvents() {
+    var grid = elById('eventGrid');
+    if (!grid || !window.CARE || !Array.isArray(window.CARE.events)) return;
+
+    var events = window.CARE.events.slice().sort(function (a, b) {
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+    });
+
+    events.forEach(function (ev) {
+      var parts = ev.date.split('-');
+      var day = parseInt(parts[2], 10);
+      var month = MONTHS_DE[parseInt(parts[1], 10) - 1];
+
+      var card = document.createElement('article');
+      card.className = 'event-card';
+
+      var dateBox = document.createElement('div');
+      dateBox.className = 'event-date';
+      var d = document.createElement('span');
+      d.className = 'event-day';
+      d.textContent = day + '.';
+      var m = document.createElement('span');
+      m.className = 'event-month';
+      m.textContent = month;
+      dateBox.appendChild(d);
+      dateBox.appendChild(m);
+      card.appendChild(dateBox);
+
+      var body = document.createElement('div');
+      body.className = 'event-body';
+
+      var title = document.createElement('h3');
+      title.className = 'event-title';
+      title.textContent = ev.title;
+      body.appendChild(title);
+
+      var meta = document.createElement('p');
+      meta.className = 'event-meta';
+      meta.textContent = ev.date + ' · ' + ev.time + ' · ' + ev.place;
+      body.appendChild(meta);
+
+      var org = document.createElement('p');
+      org.className = 'event-org';
+      org.textContent = ev.org;
+      body.appendChild(org);
+
+      if (ev.note) {
+        var note = document.createElement('p');
+        note.className = 'event-note';
+        note.textContent = ev.note;
+        body.appendChild(note);
+      }
+
+      var link = document.createElement('a');
+      link.className = 'event-link';
+      link.href = ev.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Mehr Infos →';
+      body.appendChild(link);
+
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+
+    // Placeholder card — more events (JUSO & others) will be added later.
+    var ph = document.createElement('article');
+    ph.className = 'event-card event-card-ph';
+    var phBody = document.createElement('div');
+    phBody.className = 'event-body';
+    var phTitle = document.createElement('h3');
+    phTitle.className = 'event-title';
+    phTitle.textContent = 'Weitere Veranstaltungen folgen';
+    phBody.appendChild(phTitle);
+    var phNote = document.createElement('p');
+    phNote.className = 'event-note';
+    phNote.textContent = 'Events der JUSO Basel-Stadt und anderer Organisationen werden hier laufend ergänzt.';
+    phBody.appendChild(phNote);
+    var phLink = document.createElement('a');
+    phLink.className = 'event-link';
+    phLink.href = 'https://bs.juso.ch/aktuelles/veranstaltungen/';
+    phLink.target = '_blank';
+    phLink.rel = 'noopener';
+    phLink.textContent = 'JUSO-Veranstaltungen →';
+    phBody.appendChild(phLink);
+    ph.appendChild(phBody);
+    grid.appendChild(ph);
   }
 
   /* ---------------------------------------------------------- *
@@ -794,7 +913,9 @@
     initSecondShift();
     initQuiz();
     initSolutions();
+    initEvents();
     initFooterSources();
+    initSourceLinks();
     initShare();
     initTabs();
     initTerms();

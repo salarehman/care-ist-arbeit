@@ -68,10 +68,46 @@ window.CARE = {
   // ~ average labour cost for household/care work; verify before publish.
   hourlyRate: 40,
 
-  sources: [
-    'Bundesamt für Statistik (BFS), SAKE «Unbezahlte Arbeit» 2024 — statistik.admin.ch/de/news/2025-0579',
-    'BFS, Satellitenkonto Haushaltsproduktion (SHHP), Wert der unbezahlten Arbeit',
-    'Statistisches Amt Basel-Stadt, Faktenblatt «Gender Care Gap» (Basis SAKE 2020)',
-    'Kanton Basel-Stadt, Fachstelle Gleichstellung — Care-Tracker'
+  // ---- Sources — every figure on the site links back to one of these. ----
+  sources: {
+    bfsSake: {
+      label: 'BFS, SAKE «Unbezahlte Arbeit» 2024',
+      url: 'https://statistik.admin.ch/de/news/2025-0579'
+    },
+    bfsShhp: {
+      label: 'BFS, Satellitenkonto Haushaltsproduktion (SHHP) — Wert der unbezahlten Arbeit',
+      url: 'https://www.bfs.admin.ch/bfs/de/home/statistiken/arbeit-erwerb/erwerbstaetigkeit-arbeitszeit/vereinbarkeit-unbezahlte-arbeit/satellitenkonto-haushaltsproduktion.html'
+    },
+    bsFactsheet: {
+      label: 'Statistisches Amt Basel-Stadt, Faktenblatt «Gender Care Gap» (Basis SAKE 2020)',
+      url: 'https://media.bs.ch/original_file/244f0ec9fa58439407434d3a4593b24167d18d8f/factsheet-care.pdf'
+    },
+    bsCareTracker: {
+      label: 'Kanton Basel-Stadt, Fachstelle Gleichstellung — Care-Tracker',
+      url: 'https://www.bs.ch/pd/gleichstellung-und-diversitaet/care-tracker'
+    }
+  },
+
+  // ---- Events — real dates only where confirmed. More events (JUSO and
+  // other organisations) will be added later by the Redaktion. ----
+  events: [
+    {
+      date: '2026-12-17',
+      time: '18:30',
+      title: 'Letztes Organisationstreffen Care-Streik 2027',
+      org: 'Feministisches Streikkollektiv Basel',
+      place: 'Hirscheneck, Basel',
+      note: 'Das letzte Treffen zur Organisation der Demo zum Care-Streik 2027. Komm vorbei, wenn du mithelfen willst — eine Demo fällt nicht vom Himmel.',
+      url: 'https://frauenstreik-bs.ch/'
+    },
+    {
+      date: '2027-06-14',
+      time: 'ab 13:00',
+      title: 'Care-Streik / Feministischer Streik Basel',
+      org: 'Feministisches Streikkollektiv Basel',
+      place: 'Petersplatz, Basel — Besammlung 13:00, Demo ab 15:00',
+      note: 'Der nationale Care-Streik 2027: unbezahlte Care-Arbeit sichtbar machen — mehr Personal, mehr Lohn, mehr Respekt.',
+      url: 'https://frauenstreik-bs.ch/'
+    }
   ]
 };
