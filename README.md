@@ -19,6 +19,8 @@ Ein feministisches Design für eine Mehrheit: farbig, warm, mutig — verankert 
 - In allen übrigen Texten sprechen wir von **FLINTA\*** (Frauen, Lesben, inter, nicht-binäre,
   trans und agender Personen) statt von einem binären «sie/er» — z. B. im Mental-Load-Quiz
   und in den Forderungen.
+- Im Footer steht ein **Hinweis**, dass die zweigeschlechtliche Datenlage (Frauen/Männer) vom
+  Kanton Basel-Stadt stammt — wir übernehmen sie, weil es die offizielle Statistik ist.
 
 ## Mobile-Verhalten
 
